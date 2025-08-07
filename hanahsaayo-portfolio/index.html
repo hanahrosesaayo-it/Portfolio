@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hanah Rose Saayo | Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=General+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #2F635B;
+      --text: #ffffff;
+      --highlight: rgba(255, 255, 255, 0.1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #1c1c1c;
+      --text: #f0f0f0;
+      --highlight: #2a2a2a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .background-circles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.3;
+      mix-blend-mode: screen;
+      animation: float 5s ease-in-out infinite alternate;
+    }
+
+    .circle1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #A6B01E, transparent 70%);
+      top: -150px;
+      left: -150px;
+      animation-delay: 0s;
+    }
+
+    .circle2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #6B799C, transparent 70%);
+      bottom: -120px;
+      right: -150px;
+      animation-delay: 1s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        transform: translate(80px, 80px) scale(1.08);
+      }
+    }
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #1F4E46;
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  padding: 12px 20px;
+  z-index: 100;
+  transition: transform 0.3s ease-in-out;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.name-text {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.subtext {
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+
+.toggle-theme {
+  background: var(--highlight);
+  border: none;
+  padding: 20px 25px;
+  cursor: pointer;
+  border-radius: 8px;
+  color: var(--text);
+  align-items: center;
+  display: flex;
+}
+
+
+    section {
+    padding: 80px 20px;
+    max-width: 960px;
+     margin: auto;
+     text-align: justify;
+    }
+
+.hero {
+  position: relative;
+  width: calc(100% - 40px); 
+  margin-top: 120px;
+  min-height: 50vh;
+  padding: 80px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.08); 
+  backdrop-filter: blur(8px);
+  border-radius: 20px; 
+}
+
+    .hero h1 {
+      font-size: 3rem;
+      margin: 0;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      font-weight: 300;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .project-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .project {
+      flex: 1 1 300px;
+      background: var(--highlight);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project p {
+    text-align: justify;
+    margin: 20px 0;
+    padding: 0 20px;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .project img.project-logo {
+      max-width: 180px;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    .project h3 {
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+    }
+    
+
+    .project a {
+      display: inline-block;
+      margin-top: 6px;
+      background: #4caf50;
+      color: white;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+    }
+
+ .contact {
+  padding: 60px 20px;
+  text-align: center;        
+  justify-content: center; 
+}
+
+.contact h2 {
+  font-size: 2.4rem;
+  margin-bottom: 30px;
+}
+
+.contact-card {
+  background: var(--highlight);
+  padding: 40px 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  margin: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  align-items: center;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 1.25rem;
+  word-break: break-all;
+}
+
+.contact-item i {
+  font-size: 1.5rem;
+  color: #4caf50; 
+}
+
+.contact-item a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-size: 1.25rem;
+}
+
+.contact-item a:hover {
+  color: #4caf50;
+}
+
+    .resume-btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: #4caf50;
+      color: white;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .view-proj {
+      display: inline-block;
+      margin-top: 10px;
+      background: #4caf50;
+      color: white;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+
+   @media (max-width: 768px) {
+  .hero {
+    padding: 100px 4vw 60px; 
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .hero .buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .toggle-theme {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .project {
+    flex: 1 1 100%;
+  }
+
+  section {
+    padding: 60px 15px;
+  }
+
+  .hero {
+    padding-top: 100px;
+  }
+  .nav {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.toggle-theme {
+  align-self: flex-end;
+}
+}
+@media (max-width: 480px) {
+  .contact-card {
+    padding: 35px 20px;
+  }
+
+  .contact h2 {
+    font-size: 2rem;
+  }
+
+  .contact-item {
+    font-size: 1.1rem;
+  }
+
+  .contact-item a {
+    font-size: 1.1rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="background-circles">
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+  </div>
+
+    <nav>
+    <a href="#" class="logo">
+        <img src="hrs-logo.png" alt="Logo" />
+        <div class="logo-text">
+        <span class="name-text">Hanah Rose R. Saayo</span>
+        <span class="subtext">BS Information Technology</span>
+        </div>
+    </a>
+    <button class="toggle-theme" onclick="toggleTheme()">
+        <i class="fas fa-moon"></i>
+    </button>
+    </nav>
+
+
+  <section class="hero">
+    <h1>Hanah Rose Saayo</h1>
+    <p>UI/UX Designer  ·   QA Tester   ·   Business Analyst</p>
+  </section>
+
+  <section class="about">
+    <h2>About Me</h2>
+<p>Hi! I’m Hanah Rose R. Saayo, a graduate of Bachelor of Science in Information Technology from Pamantasan ng Lungsod ng Valenzuela. With a strong passion for technology and innovation, I specialize in developing user-centered digital solutions and continuously strive to enhance my skills in UI/UX design, quality assurance testing, business analysis, and technical support.
+
+I gained hands-on experience as a UI/UX Designer Intern at BlastAsia Inc. (June–September 2024), where I designed wireframes and interactive prototypes using Figma, collaborated with Agile teams during design sprints, participated in user feedback sessions, and contributed to a scalable design system to ensure cross-platform consistency.
+
+Detail-oriented and driven, I enjoy translating user needs into intuitive interfaces, detecting bugs to improve product quality, and supporting teams through clear communication and documentation. I'm seeking an opportunity in a collaborative tech environment where I can apply and grow my skills in product testing, interface design, or IT support.</p>
+<a href="CV- Hanah Rose Saayo.pdf" download class="resume-btn">Download CV</a>
+  </section>
+
+  <section class="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project">
+        <img src="gctms-logo.png" alt="GCTMS Logo" class="project-logo" />
+        <h3>GCTMS</h3>
+        <p>GCTMS (Grand Cedar Transaction Management System) is our BSIT capstone. A web app built for Grand Cedar HOA to digitize payments, reservations, and transaction tracking for 9,000+ residents. I served as UI/UX Designer, QA Tester, Business Analyst, Documentation Lead, and Project Manager — leading design, system evaluation, stakeholder coordination, and documentation.</p>
+        <a href="https://www.youtube.com/">View Project</a>
+      </div>
+      <div class="project">
+        <img src="ttp-logo.png" alt="TaTalk Logo" class="project-logo" />
+        <h3>TaTalk Pinoy</h3>
+        <p>TaTalk Pinoy is a culturally themed mobile game we developed for our BSIT Software Development course. Built in Unity for Android, it helps users learn Filipino slang through timed quizzes, flashcards, and a searchable slang dictionary. As Unity Developer, UI/UX Designer, and QA Tester, I handled the full game logic, user interface design in Figma, and conducted playtesting to ensure fun, accessible, and educational gameplay.</p>
+        <a href="#">View Project</a>
+      </div>
+      <div class="project">
+        <img src="bzlmt-logo.png" alt="inBEZZLEment Logo" class="project-logo" />
+        <h3>inBEZZLEment</h3>
+        <p>inBEZZLEment is a competitive, role-based card game we created to teach financial literacy through strategic gameplay. Players take on roles like Investor, Entrepreneur, or Scammer to collect assets, disrupt opponents, and master investment tactics. I worked as Game Designer, UI/Graphic Concept Collaborator, and Gameplay Tester—designing mechanics, drafting rules, and balancing the game for educational and replayable fun.</p>
+        <a href="#">View Project</a>
+      </div>
+      <div class="project">
+        <img src="pst-logo.png" alt="PSS Logo" class="project-logo" />
+        <h3>Para sa Streets</h3>
+        <p>Para sa Streets is a meme-inspired 2D fighting game built in Unity, featuring iconic Filipino internet characters like Talk Dirty Girl and Otlum Meme. I led game development, UI/UX design, and video editing — coding player controls, health bars, and PvP mechanics, while directing and editing self-shot video assets for fatalities and montages. The game combines humor, relatability, and local culture for a fun, “Pinoy Tekken-style” experience.</p>
+        <a href="#">View Project</a>
+      </div>
+       <div class="project">
+        <img src="pawpal-logo.png" alt="PawPal" class="project-logo" />
+        <h3>PawPal OS</h3>
+        <p>PawPal OS is a smart pet care app prototype I designed in Figma to automate feeding, cleaning, and remote pet monitoring. As UI/UX Designer, Prototype Developer, and Business Analyst, I created user flows, interactive screens, and features like live video, two-way audio, and voice controls—making daily pet care easier, smarter, and more connected.</p>
+        <a href="#">View Project</a>
+      </div>
+      <div class="project">
+        <img src="dos-logo.png" alt="PawPal Logo" class="project-logo" />
+        <h3>Depth Over Shallows</h3>
+        <p>Depth Over Shallows is a narrative-rich underwater TTRPG we developed for our Game Development subject. It replaces traditional dice with Morra—a fast-paced hand-gesture game—for strategic combat and ability checks. I co-designed the mechanics, lore, and rulebook. The final TTRPG book is proudly displayed at the CEIT Library of Pamantasan ng Lungsod ng Valenzuela.</p>        
+        <a href="#">View Project</a>
+      </div>
+     
+      
+    </div>
+  </section>
+
+
+<section class="contact">
+  <h2>Contact Me</h2>
+  <div class="contact-card">
+    <div class="contact-item">
+      <i class="fas fa-envelope"></i>
+      <a href="mailto:hanahrose.saayo.it@gmail.com">hanahrose.saayo.it@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <i class="fab fa-github"></i>
+      <a href="https://github.com/hanahrosesaayo-it" target="_blank">github.com/hanahrosesaayo-it</a>
+    </div>
+    <div class="contact-item">
+      <i class="fab fa-linkedin"></i>
+      <a href="https://www.linkedin.com/in/hanahsaayo-it" target="_blank">linkedin.com/in/hanahsaayo-it</a>
+    </div>
+  </div>
+</section>
+
+
+  <script>
+    let lastScrollTop = 0;
+  const navbar = document.querySelector("nav");
+
+  window.addEventListener("scroll", () => {
+    const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+    if (currentScroll > lastScrollTop) {
+      // Scrolling down
+      navbar.style.transform = "translateY(-100%)";
+    } else {
+      // Scrolling up
+      navbar.style.transform = "translateY(0)";
+    }
+
+    lastScrollTop = currentScroll <= 0 ? 0 : currentScroll; // avoid negative scroll
+  });
+    function toggleTheme() {
+      const root = document.documentElement;
+      const currentTheme = root.getAttribute("data-theme");
+      const icon = document.getElementById("theme-icon");
+
+      if (currentTheme === "dark") {
+        root.setAttribute("data-theme", "light");
+        icon.classList.remove("fa-sun");
+        icon.classList.add("fa-moon");
+      } else {
+        root.setAttribute("data-theme", "dark");
+        icon.classList.remove("fa-moon");
+        icon.classList.add("fa-sun");
+      }
+    }
+
+    // Set default icon on load
+    window.addEventListener("DOMContentLoaded", () => {
+      const currentTheme = document.documentElement.getAttribute("data-theme");
+      const icon = document.getElementById("theme-icon");
+
+      if (currentTheme === "dark") {
+        icon.classList.remove("fa-moon");
+        icon.classList.add("fa-sun");
+      } else {
+        icon.classList.remove("fa-sun");
+        icon.classList.add("fa-moon");
+      }
+    });
+  </script>
+</body>
+</html>
