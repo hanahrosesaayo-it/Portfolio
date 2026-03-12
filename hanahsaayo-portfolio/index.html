@@ -183,21 +183,68 @@ nav {
       margin-bottom: 20px;
     }
 
-    .project-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
+   /* PROJECT CAROUSEL */
 
-    .project {
-      flex: 1 1 300px;
-      background: var(--highlight);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+.project-grid{
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 60px auto;
+  height: 420px;
 
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  overflow:hidden;
+}
+
+.project{
+  position:absolute;
+  width:320px;
+  height:380px;
+
+  padding:24px;
+
+  border-radius:20px;
+
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+
+  border:1px solid rgba(255,255,255,0.15);
+
+  text-align:center;
+
+  transition:all .6s ease;
+  cursor:pointer;
+}
+
+/* CENTER CARD */
+.project.active{
+  transform:translateX(0) scale(1);
+  z-index:5;
+  opacity:1;
+}
+
+/* LEFT CARD */
+.project.prev{
+  transform:translateX(-260px) scale(.85);
+  opacity:.6;
+  z-index:3;
+}
+
+/* RIGHT CARD */
+.project.next{
+  transform:translateX(260px) scale(.85);
+  opacity:.6;
+  z-index:3;
+}
+
+/* HIDDEN */
+.project.hidden{
+  opacity:0;
+  pointer-events:none;
+}
     .project p {
     text-align: justify;
     margin: 20px 0;
@@ -389,7 +436,7 @@ nav {
         </div>
     </a>
     <button class="toggle-theme" onclick="toggleTheme()">
-        <i class="fas fa-moon"></i>
+    <i class="fas fa-moon" id="theme-icon"></i>
     </button>
     </nav>
 
@@ -519,6 +566,64 @@ Detail-oriented and driven, I enjoy translating user needs into intuitive interf
       }
     });
   </script>
+  <script>
+
+const cards = document.querySelectorAll(".project");
+let current = 0;
+
+function updateCarousel(){
+
+  cards.forEach((card,index)=>{
+
+    card.classList.remove("active","prev","next","hidden");
+
+    if(index === current){
+      card.classList.add("active");
+    }
+
+    else if(index === current-1){
+      card.classList.add("prev");
+    }
+
+    else if(index === current+1){
+      card.classList.add("next");
+    }
+
+    else{
+      card.classList.add("hidden");
+    }
+
+  });
+
+}
+
+updateCarousel();
+
+/* CLICK TO SLIDE */
+
+cards.forEach((card,index)=>{
+
+  card.addEventListener("click",()=>{
+
+    if(index === current+1){
+      current++;
+    }
+
+    else if(index === current-1){
+      current--;
+    }
+
+    if(current < 0) current = 0;
+    if(current > cards.length-1) current = cards.length-1;
+
+    updateCarousel();
+
+  });
+
+});
+
+</script>
 </body>
 </html>
+
 
